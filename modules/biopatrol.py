@@ -1633,6 +1633,7 @@ class BioPatrol(tk.Frame, Module):
             if entry.data["SubCategory"] != "$Codex_SubCategory_Organic_Structures;":
                 return
 
+            variant_codex: str = entry.data["Name"]
             # skip Horizons Organic species
             if any((
                 variant_codex.startswith("$Codex_Ent_Small_Org_Moll"),
@@ -1640,7 +1641,6 @@ class BioPatrol(tk.Frame, Module):
             )):
                 return
 
-            variant_codex: str = entry.data["Name"]
             species_codex = codex_variants.get(variant_codex, {}).get("species", variant_codex)
             genus_codex = codex_species.get(species_codex, {}).get("genus", species_codex)
 
@@ -2351,7 +2351,7 @@ class BioPatrol(tk.Frame, Module):
             body_scan_level = j[4]
 
             if body_scan_level == 0:
-                user_messages.append(f"DSS: {body_name}")
+                user_messages.append(f"DSS (Autoscan): {body_name}")
                 all_dss_completed &= False
                 return level, user_messages
 
@@ -2445,49 +2445,15 @@ class BioPatrol(tk.Frame, Module):
         return True
 
     def body_has_dss(self, id64, bodyid, cmdr_id, user_messages):
-        dss_query = self.db.execute('''
+        body_name = self.db.execute('''
         SELECT
             data_bodies.system_id64,
             data_bodies.bodyid,
-            data_bodies.name,
-            MAX(data_scans_bodies.scan_level) AS level
+            data_bodies.name
         FROM data_bodies
-        INNER JOIN
-            data_scans_bodies
-        ON
-            data_bodies.system_id64 = data_scans_bodies.system_id64
-        AND data_bodies.bodyid = data_scans_bodies.bodyid
         WHERE data_bodies.system_id64 = ?
           AND data_bodies.bodyid = ?
-          AND data_scans_bodies.cmdr_id = ?
-        GROUP BY data_scans_bodies.system_id64, data_scans_bodies.bodyid, data_scans_bodies.cmdr_id
-        HAVING level = 2
-        ''', (id64, bodyid, cmdr_id,)).fetchone()
-        if dss_query is not None:
-            return True
-
-        beacon_query = self.db.execute('''
-        SELECT
-            data_bodies.system_id64,
-            data_bodies.bodyid,
-            data_bodies.name,
-            MAX(data_scans_bodies.scan_level) AS level
-        FROM data_bodies
-        INNER JOIN
-            data_scans_bodies
-        ON
-            data_bodies.system_id64 = data_scans_bodies.system_id64
-        AND data_bodies.bodyid = data_scans_bodies.bodyid
-        WHERE data_bodies.system_id64 = ?
-          AND data_bodies.bodyid = ?
-          AND data_scans_bodies.cmdr_id = ?
-        GROUP BY data_scans_bodies.system_id64, data_scans_bodies.bodyid, data_scans_bodies.cmdr_id
-        HAVING level = 0
-        ''', (id64, bodyid, cmdr_id,)).fetchone()
-        if beacon_query is not None:
-            body_name = beacon_query[2]
-            user_messages.append(f"DSS: {body_name}")
-            return False
+        ''', (id64, bodyid,)).fetchone()[2]
 
         bio_query = self.db.execute('''
         SELECT
@@ -2505,15 +2471,14 @@ class BioPatrol(tk.Frame, Module):
             data_scans_exobiology
         ON data_body_signals_fss.system_id64 = data_scans_exobiology.system_id64
         AND data_body_signals_fss.bodyid = data_scans_exobiology.bodyid
+        AND data_scans_exobiology.cmdr_id = ?
         WHERE
             data_bodies.system_id64 = ?
         AND data_bodies.bodyid = ?
-        AND data_scans_exobiology.cmdr_id = ?
         AND data_body_signals_fss.type = '$SAA_SignalType_Biological;'
         GROUP BY data_bodies.system_id64, data_bodies.bodyid;
-        ''', (id64, bodyid, cmdr_id)).fetchone()
-        if bio_query is not None and bio_query[3] < bio_query[4]:
-            body_name = bio_query[2]
+        ''', (cmdr_id, id64, bodyid)).fetchone()
+        if bio_query is not None and bio_query[3] > bio_query[4]:
             user_messages.append(f"DSS: {body_name}")
             return False
 
