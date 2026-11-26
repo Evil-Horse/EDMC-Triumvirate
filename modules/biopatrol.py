@@ -249,7 +249,8 @@ class BioPatrol(tk.Frame, Module):
     FILENAME_BOXELS = 'boxels.json'
 
     def _biopatrol_init_ui(self):
-        self.biopatrol = tk.Frame(self)
+        self.biopatrol_group = tk.LabelFrame(self.exp_tab_contents, text="Biopatrol", bg=self.theme_bg, fg=self.theme_fg)
+        self.biopatrol = tk.Frame(self.biopatrol_group, bg=self.theme_bg)
 
         self.IMG_PREV = tk.PhotoImage(file=Path(self.plugin_dir, "icons", "left_arrow.gif"))
         self.IMG_NEXT = tk.PhotoImage(file=Path(self.plugin_dir, "icons", "right_arrow.gif"))
@@ -260,14 +261,14 @@ class BioPatrol(tk.Frame, Module):
 
         # заглушка/статус
         self.__dummy_var = tk.StringVar(self)
-        self.dummy_label = tk.Label(self.biopatrol, textvariable=self.__dummy_var)
+        self.dummy_label = tk.Label(self.biopatrol, textvariable=self.__dummy_var, bg=self.theme_bg, fg=self.theme_fg)
 
         # переключатель видов
-        self.switch_frame = tk.Frame(self.biopatrol)
+        self.switch_frame = tk.Frame(self.biopatrol, bg=self.theme_bg)
         self.switch_frame.grid_columnconfigure(2, weight=1)
 
         self.prev_button = nb.Button(self.switch_frame, image=self.IMG_PREV)
-        self.prev_button_dark = tk.Label(self.switch_frame, image=self.IMG_PREV)
+        self.prev_button_dark = tk.Label(self.switch_frame, image=self.IMG_PREV, bg=self.theme_bg)
         theme.register_alternate(
             (self.prev_button, self.prev_button_dark, self.prev_button_dark),
             {"column": 0, "row": 0}
@@ -276,7 +277,7 @@ class BioPatrol(tk.Frame, Module):
         theme.button_bind(self.prev_button_dark, self.__prev)
 
         self.to_beginning_button = nb.Button(self.switch_frame, image=self.IMG_TO_BEGINNING)
-        self.to_beginning_button_dark = tk.Label(self.switch_frame, image=self.IMG_TO_BEGINNING)
+        self.to_beginning_button_dark = tk.Label(self.switch_frame, image=self.IMG_TO_BEGINNING, bg=self.theme_bg)
         theme.register_alternate(
             (self.to_beginning_button, self.to_beginning_button_dark, self.to_beginning_button_dark),
             {"column": 1, "row": 0}
@@ -285,11 +286,11 @@ class BioPatrol(tk.Frame, Module):
         theme.button_bind(self.to_beginning_button_dark, self.__on_to_beginning_button_clicked)
 
         self.__switch_text_var = tk.StringVar(self.switch_frame)
-        self.switch_text_label = tk.Label(self.switch_frame, textvariable=self.__switch_text_var)
+        self.switch_text_label = tk.Label(self.switch_frame, textvariable=self.__switch_text_var, bg=self.theme_bg, fg=self.theme_fg)
         self.switch_text_label.grid(column=2, row=0, padx=3)
 
         self.pin_button = nb.Button(self.switch_frame, image=self.IMG_PIN)
-        self.pin_button_dark = tk.Label(self.switch_frame, image=self.IMG_PIN)
+        self.pin_button_dark = tk.Label(self.switch_frame, image=self.IMG_PIN, bg=self.theme_bg)
         theme.register_alternate(
             (self.pin_button, self.pin_button_dark, self.pin_button_dark),
             {"column": 3, "row": 0}
@@ -298,7 +299,7 @@ class BioPatrol(tk.Frame, Module):
         theme.button_bind(self.pin_button_dark, self.__on_pin_button_clicked)
 
         self.next_button = nb.Button(self.switch_frame, image=self.IMG_NEXT)
-        self.next_button_dark = tk.Label(self.switch_frame, image=self.IMG_NEXT)
+        self.next_button_dark = tk.Label(self.switch_frame, image=self.IMG_NEXT, bg=self.theme_bg)
         theme.register_alternate(
             (self.next_button, self.next_button_dark, self.next_button_dark),
             {"column": 4, "row": 0}
@@ -307,39 +308,39 @@ class BioPatrol(tk.Frame, Module):
         theme.button_bind(self.next_button_dark, self.__next)
 
         # регион локации и количество планет с видом
-        self.region_frame = tk.Frame(self.biopatrol)
+        self.region_frame = tk.Frame(self.biopatrol, bg=self.theme_bg)
         self.region_frame.grid_columnconfigure(0, weight=1)
 
         self.__region_var = tk.StringVar(self.region_frame)
-        self.region_label = tk.Label(self.region_frame, textvariable=self.__region_var)
+        self.region_label = tk.Label(self.region_frame, textvariable=self.__region_var, bg=self.theme_bg, fg=self.theme_fg)
 
         self.__locations_count: int
         self.__locations_count_var = tk.StringVar(self.region_frame)
-        self.locations_count_label = tk.Label(self.region_frame, textvariable=self.__locations_count_var)
+        self.locations_count_label = tk.Label(self.region_frame, textvariable=self.__locations_count_var, bg=self.theme_bg, fg=self.theme_fg)
 
         self.region_label.grid(column=0, row=0, sticky="W")
         self.locations_count_label.grid(column=1, row=0, sticky="E")
 
         # ближайшая локация и расстояние до неё
-        self.closest_location_frame = tk.Frame(self.biopatrol)
+        self.closest_location_frame = tk.Frame(self.biopatrol, bg=self.theme_bg)
         self.closest_location_frame.grid_columnconfigure(0, weight=1)
 
         self.__closest_location_var = tk.StringVar(self.closest_location_frame)
-        self.closest_location_label = tk.Label(self.closest_location_frame, textvariable=self.__closest_location_var)
+        self.closest_location_label = tk.Label(self.closest_location_frame, textvariable=self.__closest_location_var, bg=self.theme_bg, fg=self.theme_fg)
 
         self.__distance: float
         self.__distance_var = tk.StringVar(self.closest_location_frame)
-        self.distance_label = tk.Label(self.closest_location_frame, textvariable=self.__distance_var)
+        self.distance_label = tk.Label(self.closest_location_frame, textvariable=self.__distance_var, bg=self.theme_bg, fg=self.theme_fg)
 
         self.closest_location_label.grid(column=0, row=0, sticky="W")
         self.distance_label.grid(column=1, row=0, sticky="E")
 
         # кнопки удаления локации и копирования системы
-        self.buttons_frame = tk.Frame(self.biopatrol)
+        self.buttons_frame = tk.Frame(self.biopatrol, bg=self.theme_bg)
         self.buttons_frame.grid_columnconfigure((0, 1), weight=1, uniform="equal")
 
         self.copy_button = nb.Button(self.buttons_frame, text="Копировать систему", padding=(10, 0))
-        self.copy_button_dark = tk.Label(self.buttons_frame, text="Копировать систему", fg="white", padx=10)
+        self.copy_button_dark = tk.Label(self.buttons_frame, text="Копировать систему", bg=self.theme_bg, fg=self.theme_hl, padx=10)
         theme.register_alternate(
             (self.copy_button, self.copy_button_dark, self.copy_button_dark),
             {"column": 0, "row": 0, "sticky": "EW"}
@@ -348,7 +349,7 @@ class BioPatrol(tk.Frame, Module):
         theme.button_bind(self.copy_button_dark, self.__copy)
 
         self.delete_button = nb.Button(self.buttons_frame, text="Я здесь уже был!", padding=(10, 0))
-        self.delete_button_dark = tk.Label(self.buttons_frame, text="Я здесь уже был!", fg="white", padx=10)
+        self.delete_button_dark = tk.Label(self.buttons_frame, text="Я здесь уже был!", bg=self.theme_bg, fg=self.theme_hl, padx=10)
         theme.register_alternate(
             (self.delete_button, self.delete_button_dark, self.delete_button_dark),
             {"column": 1, "row": 0, "sticky": "EW"}
@@ -358,11 +359,11 @@ class BioPatrol(tk.Frame, Module):
 
         # кнопка фильтра по регионам
         # кнопка обработки старых логов
-        self.filter_frame = tk.Frame(self.biopatrol)
+        self.filter_frame = tk.Frame(self.biopatrol, bg=self.theme_bg)
         self.filter_frame.grid_columnconfigure(0, weight=1)
 
         self.filter_button = nb.Button(self.filter_frame, text="Фильтр регионов")
-        self.filter_button_dark = tk.Label(self.filter_frame, text="Фильтр регионов", fg="white")
+        self.filter_button_dark = tk.Label(self.filter_frame, text="Фильтр регионов", bg=self.theme_bg, fg=self.theme_hl)
         theme.register_alternate(
             (self.filter_button, self.filter_button_dark, self.filter_button_dark),
             {"column": 0, "row": 0, "sticky": "EW"}
@@ -371,7 +372,7 @@ class BioPatrol(tk.Frame, Module):
         theme.button_bind(self.filter_button_dark, self.__create_filter_window)
 
         self.old_logs_button = nb.Button(self.filter_frame, image=self.IMG_BRABFUN)
-        self.old_logs_button_dark = tk.Label(self.filter_frame, image=self.IMG_BRABFUN, fg="white")
+        self.old_logs_button_dark = tk.Label(self.filter_frame, image=self.IMG_BRABFUN, bg=self.theme_bg)
         theme.register_alternate(
             (self.old_logs_button, self.old_logs_button_dark, self.old_logs_button_dark),
             {"column": 1, "row": 0, "sticky": "EW"}
@@ -397,21 +398,26 @@ class BioPatrol(tk.Frame, Module):
         self.biopatrol.grid_columnconfigure(0, weight=1)
         self.biopatrol.grid(column=0, row=0, sticky="NWSE")
 
+        self.biopatrol_group.grid_columnconfigure(0, weight=1)
+        self.biopatrol_group.grid(column=0, row=0, sticky="NWSE")
+
     def _yoba_init_ui(self):
+        self.yoba_group = tk.LabelFrame(self.exp_tab_contents, text="YOBA", bg=self.theme_bg, fg=self.theme_fg)
+
         # Boxel Explorer
-        self.yoba = tk.Frame(self)
+        self.yoba = tk.Frame(self.yoba_group, bg=self.theme_bg)
 
         self.IMG_YOBA_START = tk.PhotoImage(file=Path(self.plugin_dir, "icons", "51de0d93.png"))
         self.IMG_YOBA_STOP = tk.PhotoImage(file=Path(self.plugin_dir, "icons", "40845c5c.png"))
 
-        self.yoba_start_frame = tk.Frame(self.yoba)
+        self.yoba_start_frame = tk.Frame(self.yoba, bg=self.theme_bg)
         self.yoba_start_frame.grid_columnconfigure(0, weight=1)
         self.__yoba_start_var = tk.StringVar(self.yoba_start_frame)
-        self.yoba_start_label = tk.Label(self.yoba_start_frame, textvariable=self.__yoba_start_var)
+        self.yoba_start_label = tk.Label(self.yoba_start_frame, textvariable=self.__yoba_start_var, bg=self.theme_bg, fg=self.theme_fg)
         self.yoba_start_label.grid(column=0, row=0, sticky="W")
 
         self.yoba_start_button = nb.Button(self.yoba_start_frame, image=self.IMG_YOBA_START)
-        self.yoba_start_button_dark = tk.Label(self.yoba_start_frame, image=self.IMG_YOBA_START)
+        self.yoba_start_button_dark = tk.Label(self.yoba_start_frame, image=self.IMG_YOBA_START, bg=self.theme_bg)
         theme.register_alternate(
             (self.yoba_start_button, self.yoba_start_button_dark, self.yoba_start_button_dark),
             {"column": 1, "row": 0, "sticky": "EW"}
@@ -420,14 +426,14 @@ class BioPatrol(tk.Frame, Module):
         self.yoba_start_button.bind('<Button-1>', self.__yoba_window_create)
         theme.button_bind(self.yoba_start_button_dark, self.__yoba_window_create)
 
-        self.yoba_stop_frame = tk.Frame(self.yoba)
+        self.yoba_stop_frame = tk.Frame(self.yoba, bg=self.theme_bg)
         self.yoba_stop_frame.grid_columnconfigure(0, weight=1)
         self.__yoba_stop_var = tk.StringVar(self.yoba_stop_frame)
-        self.yoba_stop_label = tk.Label(self.yoba_stop_frame, textvariable=self.__yoba_stop_var)
+        self.yoba_stop_label = tk.Label(self.yoba_stop_frame, textvariable=self.__yoba_stop_var, bg=self.theme_bg, fg=self.theme_fg)
         self.yoba_stop_label.grid(column=0, row=0, sticky="W")
 
         self.yoba_stop_button = nb.Button(self.yoba_stop_frame, image=self.IMG_YOBA_STOP)
-        self.yoba_stop_button_dark = tk.Label(self.yoba_stop_frame, image=self.IMG_YOBA_STOP)
+        self.yoba_stop_button_dark = tk.Label(self.yoba_stop_frame, image=self.IMG_YOBA_STOP, bg=self.theme_bg)
         theme.register_alternate(
             (self.yoba_stop_button, self.yoba_stop_button_dark, self.yoba_stop_button_dark),
             {"column": 1, "row": 0, "sticky": "EW"}
@@ -436,14 +442,14 @@ class BioPatrol(tk.Frame, Module):
         self.yoba_stop_button.bind('<Button-1>', self.__yoba_abort)
         theme.button_bind(self.yoba_stop_button_dark, self.__yoba_abort)
 
-        self.yoba_calibrate_frame = tk.Frame(self.yoba)
+        self.yoba_calibrate_frame = tk.Frame(self.yoba, bg=self.theme_bg)
         self.yoba_calibrate_frame.grid_columnconfigure(0, weight=1)
         self.__yoba_calibrate_var = tk.StringVar(self.yoba_calibrate_frame)
-        self.yoba_calibrate_label = tk.Label(self.yoba_calibrate_frame, textvariable=self.__yoba_calibrate_var)
+        self.yoba_calibrate_label = tk.Label(self.yoba_calibrate_frame, textvariable=self.__yoba_calibrate_var, bg=self.theme_bg, fg=self.theme_fg)
         self.yoba_calibrate_label.grid(column=0, row=0, sticky="W")
 
         self.yoba_calibrate_button = nb.Button(self.yoba_calibrate_frame, text="Калибровка")
-        self.yoba_calibrate_button_dark = tk.Label(self.yoba_calibrate_frame, text="Калибровка", fg="white")
+        self.yoba_calibrate_button_dark = tk.Label(self.yoba_calibrate_frame, text="Калибровка", bg=self.theme_bg, fg=self.theme_hl)
         theme.register_alternate(
             (self.yoba_calibrate_button, self.yoba_calibrate_button_dark, self.yoba_calibrate_button_dark),
             {"column": 1, "row": 0, "sticky": "EW"}
@@ -451,14 +457,14 @@ class BioPatrol(tk.Frame, Module):
         self.yoba_calibrate_button.bind('<Button-1>', self.__yoba_calibrate)
         theme.button_bind(self.yoba_calibrate_button_dark, self.__yoba_calibrate)
 
-        self.yoba_boxel_frame = tk.Frame(self.yoba)
+        self.yoba_boxel_frame = tk.Frame(self.yoba, bg=self.theme_bg)
         self.yoba_boxel_frame.grid_columnconfigure(0, weight=1)
         self.__yoba_boxel_var = tk.StringVar(self.yoba_boxel_frame)
-        self.yoba_boxel_label = tk.Label(self.yoba_boxel_frame, textvariable=self.__yoba_boxel_var)
+        self.yoba_boxel_label = tk.Label(self.yoba_boxel_frame, textvariable=self.__yoba_boxel_var, bg=self.theme_bg, fg=self.theme_fg)
         self.yoba_boxel_label.grid(column=0, row=0, sticky="W")
 
         self.yoba_boxel_button = nb.Button(self.yoba_boxel_frame, text="Пропустить боксель")
-        self.yoba_boxel_button_dark = tk.Label(self.yoba_boxel_frame, text="Пропустить боксель", fg="white")
+        self.yoba_boxel_button_dark = tk.Label(self.yoba_boxel_frame, text="Пропустить боксель", bg=self.theme_bg, fg=self.theme_hl)
         theme.register_alternate(
             (self.yoba_boxel_button, self.yoba_boxel_button_dark, self.yoba_boxel_button_dark),
             {"column": 1, "row": 0, "sticky": "EW"}
@@ -467,7 +473,7 @@ class BioPatrol(tk.Frame, Module):
         theme.button_bind(self.yoba_boxel_button_dark, self.__yoba_next_boxel)
 
         self.yoba_boxel_button2 = nb.Button(self.yoba_calibrate_frame, text="Нет систем")
-        self.yoba_boxel_button2_dark = tk.Label(self.yoba_calibrate_frame, text="Нет системы", fg="white")
+        self.yoba_boxel_button2_dark = tk.Label(self.yoba_calibrate_frame, text="Нет системы", bg=self.theme_bg, fg=self.theme_hl)
         theme.register_alternate(
             (self.yoba_boxel_button2, self.yoba_boxel_button2_dark, self.yoba_boxel_button2_dark),
             {"column": 2, "row": 0, "sticky": "EW"}
@@ -475,13 +481,13 @@ class BioPatrol(tk.Frame, Module):
         self.yoba_boxel_button2.bind('<Button-1>', self.__yoba_next_boxel)
         theme.button_bind(self.yoba_boxel_button2_dark, self.__yoba_next_boxel)
 
-        self.yoba_calibrate2_frame = tk.Frame(self.yoba)
+        self.yoba_calibrate2_frame = tk.Frame(self.yoba, bg=self.theme_bg)
         self.yoba_calibrate2_frame.grid_columnconfigure(0, weight=1)
-        self.yoba_calibrate_instructions_label = tk.Label(self.yoba_calibrate2_frame, text="Выделяйте системы бокселя в цель")
+        self.yoba_calibrate_instructions_label = tk.Label(self.yoba_calibrate2_frame, text="Выделяйте системы бокселя в цель", bg=self.theme_bg, fg=self.theme_fg)
         self.yoba_calibrate_instructions_label.grid(column=0, row=0, sticky="W")
 
         self.yoba_copy_boxel_button = nb.Button(self.yoba_calibrate2_frame, text="Копировать боксель")
-        self.yoba_copy_boxel_button_dark = tk.Label(self.yoba_calibrate2_frame, text="Копировать боксель", fg="white")
+        self.yoba_copy_boxel_button_dark = tk.Label(self.yoba_calibrate2_frame, text="Копировать боксель", bg=self.theme_bg, fg=self.theme_hl)
         theme.register_alternate(
             (self.yoba_copy_boxel_button, self.yoba_copy_boxel_button_dark, self.yoba_copy_boxel_button_dark),
             {"column": 1, "row": 0, "sticky": "EW"}
@@ -489,14 +495,14 @@ class BioPatrol(tk.Frame, Module):
         self.yoba_copy_boxel_button.bind('<Button-1>', self.__yoba_copy_boxel)
         theme.button_bind(self.yoba_copy_boxel_button_dark, self.__yoba_copy_boxel)
 
-        self.yoba_next_frame = tk.Frame(self.yoba)
+        self.yoba_next_frame = tk.Frame(self.yoba, bg=self.theme_bg)
         self.yoba_next_frame.grid_columnconfigure(0, weight=1)
         self.__yoba_next_system_var = tk.StringVar(self.yoba_next_frame)
-        self.yoba_next_system = tk.Label(self.yoba_next_frame, textvariable=self.__yoba_next_system_var)
+        self.yoba_next_system = tk.Label(self.yoba_next_frame, textvariable=self.__yoba_next_system_var, bg=self.theme_bg, fg=self.theme_fg)
         self.yoba_next_system.grid(column=0, row=0, sticky="W")
 
         self.yoba_copy = nb.Button(self.yoba_next_frame, text="Копировать систему")
-        self.yoba_copy_dark = tk.Label(self.yoba_next_frame, text="Копировать систему", fg="white")
+        self.yoba_copy_dark = tk.Label(self.yoba_next_frame, text="Копировать систему", bg=self.theme_bg, fg=self.theme_hl)
         theme.register_alternate(
             (self.yoba_copy, self.yoba_copy_dark, self.yoba_copy_dark),
             {"column": 1, "row": 0, "sticky": "EW"}
@@ -504,71 +510,75 @@ class BioPatrol(tk.Frame, Module):
         self.yoba_copy.bind('<Button-1>', self.__yoba_copy_button)
         theme.button_bind(self.yoba_copy_dark, self.__yoba_copy_button)
 
-        self.yoba_state_frame = tk.Frame(self.yoba)
+        self.yoba_state_frame = tk.Frame(self.yoba, bg=self.theme_bg)
         self.yoba_state_frame.grid_columnconfigure(0, weight=1)
         self.__yoba_state_var = tk.StringVar(self.yoba_state_frame)
-        self.yoba_state = tk.Label(self.yoba_state_frame, textvariable=self.__yoba_state_var)
+        self.yoba_state = tk.Label(self.yoba_state_frame, textvariable=self.__yoba_state_var, bg=self.theme_bg, fg=self.theme_fg)
         self.yoba_state.grid(column=0, row=0, sticky="W")
 
         self.yoba.grid_columnconfigure(0, weight=1)
-        self.yoba.grid(column=0, row=1, sticky="NWSE")
+        self.yoba.grid(column=0, row=0, sticky="NWSE")
+
+        self.yoba_group.grid_columnconfigure(0, weight=1)
+        self.yoba_group.grid(column=0, row=1, sticky="NWSE")
 
     def _stats_init_ui(self):
-        self.stats = tk.Frame(self)
+        self.stats_group = tk.LabelFrame(self.exp_tab_contents, text="Current Stats", bg=self.theme_bg, fg=self.theme_fg)
+        self.stats = tk.Frame(self.stats_group, bg=self.theme_bg)
 
         # sector and scanned/known systems
-        self.stats_sector_frame = tk.Frame(self.stats)
+        self.stats_sector_frame = tk.Frame(self.stats, bg=self.theme_bg)
         self.stats_sector_frame.grid_columnconfigure(0, weight=1)
         self.__stats_sector_name_var = tk.StringVar(self.stats_sector_frame)
-        self.stats_sector_name = tk.Label(self.stats_sector_frame, textvariable=self.__stats_sector_name_var)
+        self.stats_sector_name = tk.Label(self.stats_sector_frame, textvariable=self.__stats_sector_name_var, bg=self.theme_bg, fg=self.theme_fg)
         self.stats_sector_name.grid(column=0, row=0, sticky="W")
 
         self.__stats_sector_systems_var = tk.StringVar(self.stats_sector_frame)
-        self.stats_sector_systems = tk.Label(self.stats_sector_frame, textvariable=self.__stats_sector_systems_var)
+        self.stats_sector_systems = tk.Label(self.stats_sector_frame, textvariable=self.__stats_sector_systems_var, bg=self.theme_bg, fg=self.theme_fg)
         self.stats_sector_systems.grid(column=1, row=0, sticky="E")
 
         # boxel and scanned/known systems
-        self.stats_boxel_frame = tk.Frame(self.stats)
+        self.stats_boxel_frame = tk.Frame(self.stats, bg=self.theme_bg)
         self.stats_boxel_frame.grid_columnconfigure(0, weight=1)
         self.__stats_boxel_name_var = tk.StringVar(self.stats_boxel_frame)
-        self.stats_boxel_name = tk.Label(self.stats_boxel_frame, textvariable=self.__stats_boxel_name_var)
+        self.stats_boxel_name = tk.Label(self.stats_boxel_frame, textvariable=self.__stats_boxel_name_var, bg=self.theme_bg, fg=self.theme_fg)
         self.stats_boxel_name.grid(column=0, row=0, sticky="W")
 
         self.__stats_boxel_systems_var = tk.StringVar(self.stats_boxel_frame)
-        self.stats_boxel_systems = tk.Label(self.stats_boxel_frame, textvariable=self.__stats_boxel_systems_var)
+        self.stats_boxel_systems = tk.Label(self.stats_boxel_frame, textvariable=self.__stats_boxel_systems_var, bg=self.theme_bg, fg=self.theme_fg)
         self.stats_boxel_systems.grid(column=1, row=0, sticky="E")
 
         self.__stats_boxel_map_var = tk.StringVar(self.stats_boxel_frame)
-        self.stats_boxel_map = tk.Label(self.stats_boxel_frame, textvariable=self.__stats_boxel_map_var)
+        self.stats_boxel_map = tk.Label(self.stats_boxel_frame, textvariable=self.__stats_boxel_map_var, bg=self.theme_bg, fg=self.theme_fg)
         self.stats_boxel_map.grid(column=0, row=1, sticky="W")
 
         self.__stats_boxel_reason_var = tk.StringVar(self.stats_boxel_frame)
-        self.stats_boxel_reason = tk.Label(self.stats_boxel_frame, textvariable=self.__stats_boxel_reason_var)
+        self.stats_boxel_reason = tk.Label(self.stats_boxel_frame, textvariable=self.__stats_boxel_reason_var, bg=self.theme_bg, fg=self.theme_fg)
         self.stats_boxel_reason.grid(column=1, row=1, sticky="E")
 
         # current system
         # TODO bio/map estimates
-        self.stats_system_frame = tk.Frame(self.stats)
+        self.stats_system_frame = tk.Frame(self.stats, bg=self.theme_bg)
         self.stats_system_frame.grid_columnconfigure(0, weight=1)
         self.__stats_system_pgname_var = tk.StringVar(self.stats_system_frame)
-        self.stats_system_pgname = tk.Label(self.stats_system_frame, textvariable=self.__stats_system_pgname_var)
+        self.stats_system_pgname = tk.Label(self.stats_system_frame, textvariable=self.__stats_system_pgname_var, bg=self.theme_bg, fg=self.theme_fg)
         self.stats_system_pgname.grid(column=0, row=0, sticky="W")
 
         self.__stats_system_name_var = tk.StringVar(self.stats_system_frame)
-        self.stats_system_name = tk.Label(self.stats_system_frame, textvariable=self.__stats_system_name_var)
+        self.stats_system_name = tk.Label(self.stats_system_frame, textvariable=self.__stats_system_name_var, bg=self.theme_bg, fg=self.theme_fg)
         self.stats_system_name.grid(column=1, row=0, sticky="E")
 
         # current body
-        self.stats_body_frame = tk.Frame(self.stats)
+        self.stats_body_frame = tk.Frame(self.stats, bg=self.theme_bg)
         self.stats_body_frame.grid_columnconfigure(0, weight=1)
         self.__stats_body_name_var = tk.StringVar(self.stats_body_frame)
-        self.stats_body_name = tk.Label(self.stats_body_frame, textvariable=self.__stats_body_name_var)
+        self.stats_body_name = tk.Label(self.stats_body_frame, textvariable=self.__stats_body_name_var, bg=self.theme_bg, fg=self.theme_fg)
         self.stats_body_name.grid(column=0, row=0, sticky="W")
 
-        self.stats_estimated_bio_frame = tk.Frame(self.stats)
+        self.stats_estimated_bio_frame = tk.Frame(self.stats, bg=self.theme_bg)
         self.stats_estimated_bio_frame.grid_columnconfigure(0, weight=1)
         self.__stats_unsold_bio_var = tk.StringVar(self.stats_estimated_bio_frame)
-        self.stats_unsold_bio = tk.Label(self.stats_estimated_bio_frame, textvariable=self.__stats_unsold_bio_var)
+        self.stats_unsold_bio = tk.Label(self.stats_estimated_bio_frame, textvariable=self.__stats_unsold_bio_var, bg=self.theme_bg, fg=self.theme_fg)
         self.stats_unsold_bio.grid(column=0, row=0, sticky="W")
 
         self.stats_sector_frame.grid(row=0, sticky="NWSE")
@@ -580,7 +590,10 @@ class BioPatrol(tk.Frame, Module):
         self.__stats_sector_name_var.set("Чо-то тестовое")
 
         self.stats.grid_columnconfigure(0, weight=1)
-        self.stats.grid(column=1, row=0, rowspan=2, sticky="NWSE")
+        self.stats.grid(column=0, row=0, sticky="NWSE")
+
+        self.stats_group.grid_columnconfigure(0, weight=1)
+        self.stats_group.grid(column=0, row=2, sticky="NWSE")
 
     def __init__(self, parent, gridrow):
         super().__init__(parent)
@@ -607,14 +620,44 @@ class BioPatrol(tk.Frame, Module):
         self.__yoba_calibrating = False
         self.__yoba_boxels = None
 
+        if _edmc_config.get_int('theme') == theme.THEME_DEFAULT:
+            self.theme_bg = "white"
+            self.theme_fg = "black"
+            self.theme_hl = "black"
+        else:
+            self.theme_bg = "grey4"
+            self.theme_fg = _edmc_config.get_str("dark_text")
+            self.theme_hl = _edmc_config.get_str("dark_highlight")
+
         # this is needed to stop the processing of old logs upon reaching fresh data
         self.last_processed_timestamp: datetime = None
 
         self.grid_columnconfigure(0, weight=1)
-        self.grid_columnconfigure(1, weight=1)
+        self.notebook = nb.Notebook(self)
+
+        style = ttk.Style()
+        style.element_create('Plain.Notebook.tab', "from", 'default')
+        style.layout("TNotebook", [])
+        style.layout("TNotebook.Tab",
+        [('Plain.Notebook.tab', {'children':
+            [('Notebook.padding', {'side': 'top', 'children':
+                [('Notebook.focus', {'side': 'top', 'children':
+                    [('Notebook.label', {'side': 'top', 'sticky': ''})],
+                'sticky': 'nswe'})],
+            'sticky': 'nswe'})],
+        'sticky': 'nswe'})])
+
+        style.configure('TNotebook', background=self.theme_bg, tabmargins=0)
+        style.configure('TNotebook.Tab', bordercolor="red", background=self.theme_bg, foreground=self.theme_fg, borderwidth=1)
+        style.map("TNotebook.Tab", background=[("selected", self.theme_bg)], foreground=[("selected", self.theme_hl)])
+
+        self.exp_tab_contents = tk.Frame(self.notebook, bg=self.theme_bg)
+
         self._biopatrol_init_ui()
         self._yoba_init_ui()
         self._stats_init_ui()
+        self.notebook.add(self.exp_tab_contents, text="Exploration")
+        self.notebook.grid()
 
         BasicThread(name="YobaDataReader", target=self.yoba_load).start()
 
