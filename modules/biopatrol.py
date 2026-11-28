@@ -1547,7 +1547,7 @@ class BioPatrol(tk.Frame, Module):
 
             # for stats
             "ApproachBody",
-            "LeaveBody"
+            "LeaveBody",
 
             # for YOBA
             "FSDTarget",
