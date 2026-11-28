@@ -2180,14 +2180,15 @@ class BioPatrol(tk.Frame, Module):
                 if boxel_data["start"] is None:
                     boxel_data["start"] = 0
 
-            # initialize with current system
-            sector_id, masscode_id, boxel_id, system_id, _ = split_ids(self.current_system_id64)
-            if sector_id == boxel_data["_sector"] and masscode_id == boxel_data["_masscode"] and boxel_id == boxel_data["_boxel"]:
-                if boxel_data["start"] is None:
-                    boxel_data["start"] = system_id
+            if self.current_system_id64 is not None:
+                # initialize with current system
+                sector_id, masscode_id, boxel_id, system_id, _ = split_ids(self.current_system_id64)
+                if sector_id == boxel_data["_sector"] and masscode_id == boxel_data["_masscode"] and boxel_id == boxel_data["_boxel"]:
+                    if boxel_data["start"] is None:
+                        boxel_data["start"] = system_id
 
-                if boxel_data["finish"] is None:
-                    boxel_data["finish"] = system_id
+                    if boxel_data["finish"] is None:
+                        boxel_data["finish"] = system_id
 
             self.__yoba_calibrate_var.set(f'Калибровка: {start}-{finish}')
         else:
